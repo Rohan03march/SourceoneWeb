@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useSiteEffects } from './hooks/useSiteEffects';
 import Header from './components/Header';
@@ -9,6 +9,29 @@ import CareersPage from './pages/CareersPage';
 import RecruiterPage from './pages/RecruiterPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import DeleteAccountPage from './pages/DeleteAccountPage';
+
+class ErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, message: '' };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, message: error?.message || 'Unexpected error' };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{ padding: '120px 24px', textAlign: 'center', color: '#fff' }}>
+          <h2>Something went wrong</h2>
+          <p style={{ color: '#aaa' }}>{this.state.message}</p>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 function AppLayout() {
   useSiteEffects();
@@ -45,8 +68,10 @@ function AppLayout() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppLayout />
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <AppLayout />
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }

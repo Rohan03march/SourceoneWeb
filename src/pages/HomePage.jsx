@@ -132,7 +132,7 @@ export default function HomePage() {
   });
 
   useEffect(() => {
-    emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
+    emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'bQeh4P_XaN0fbDxXr');
 
     let clientsSwiper = null;
     if (clientsSwiperRef.current) {
@@ -239,8 +239,8 @@ export default function HomePage() {
     setFormState({ loading: true, sent: false, error: '' });
     try {
       await emailjs.sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_cb23ur9',
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_yf4se73',
         formRef.current
       );
       setFormState({ loading: false, sent: true, error: '' });

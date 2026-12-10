@@ -139,7 +139,7 @@
 
     .jobs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
       gap: 24px;
     }
 
@@ -273,6 +273,86 @@
 
     .job-card-actions .btn-apply-now {
       flex: 1;
+    }
+
+    .btn-details {
+      background: #0b0b0d;
+      color: #e0e0e0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-details:hover {
+      background: rgba(201, 54, 96, 0.12);
+      border-color: var(--accent-color);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(201, 54, 96, 0.2);
+    }
+
+    /* Details Modal Extras */
+    .details-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .details-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #9da3af;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .details-location-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .details-location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e5e5e5;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .details-location-pill i {
+      color: var(--accent-color);
+    }
+
+    .details-req-box {
+      background: #0b0b0d;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #cfcfcf;
+      white-space: pre-line;
+      max-height: 260px;
+      overflow-y: auto;
     }
 
     .btn-app-card {
@@ -597,6 +677,63 @@
       color: #888888;
       cursor: not-allowed;
     }
+
+    /* Mobile Responsive Refinements */
+    @media (max-width: 767.98px) {
+      .hero-jobs {
+        min-height: 34vh;
+        padding-top: 115px;
+        padding-bottom: 52px;
+      }
+
+      .hero-jobs h1 {
+        font-size: 30px;
+      }
+
+      .hero-jobs p {
+        font-size: 14px;
+      }
+
+      .search-filter-section {
+        margin-top: -28px;
+        padding-bottom: 26px;
+      }
+
+      .filter-card {
+        padding: 16px;
+        border-radius: 14px;
+      }
+
+      .filter-card .row {
+        --bs-gutter-x: 10px;
+        --bs-gutter-y: 10px;
+      }
+
+      .filter-control {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      .btn-filter-reset {
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+
+      .picker-app-banner {
+        padding: 18px;
+      }
+
+      .job-card {
+        padding: 22px;
+        min-height: auto;
+      }
+
+      .btn-details,
+      .btn-apply-now {
+        padding: 11px 14px;
+        font-size: 13px;
+      }
+    }
   </style>
 
 </head>
@@ -660,8 +797,8 @@
     <section class="search-filter-section">
       <div class="container" data-aos="fade-up" data-aos-delay="150">
         <div class="filter-card">
-          <div class="row g-3 align-items-center">
-            <div class="col-lg-4 col-md-6">
+          <div class="row g-2 g-md-3 align-items-center">
+            <div class="col-12 col-md-6 col-lg-4">
               <div style="position: relative;">
                 <i class="bi bi-search"
                   style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--accent-color); font-size: 14px;"></i>
@@ -669,12 +806,12 @@
                   placeholder="Search position or keywords...">
               </div>
             </div>
-            <div class="col-lg-3 col-md-6">
+            <div class="col-6 col-md-6 col-lg-3">
               <select id="locationFilter" class="filter-control">
                 <option value="">All Locations</option>
               </select>
             </div>
-            <div class="col-lg-3 col-md-6">
+            <div class="col-6 col-md-6 col-lg-3">
               <select id="jobTypeFilter" class="filter-control">
                 <option value="">All Job Types</option>
                 <option value="full">Full-Time</option>
@@ -682,7 +819,7 @@
                 <option value="both">Both (Full & Part Time)</option>
               </select>
             </div>
-            <div class="col-lg-2 col-md-6">
+            <div class="col-12 col-md-6 col-lg-2">
               <button type="button" id="resetFiltersBtn" class="btn-filter-reset">
                 <i class="bi bi-arrow-counterclockwise"></i> Reset
               </button>
@@ -779,6 +916,32 @@
 
   <!-- Preloader -->
   <div id="preloader"></div>
+
+  <!-- Job Details Modal Overlay -->
+  <div id="detailsModal" class="apply-modal">
+    <div class="apply-modal-backdrop" onclick="closeDetailsModal()"></div>
+    <div class="apply-modal-dialog">
+      <div class="apply-modal-header">
+        <h3 class="apply-modal-title" id="detailsModalTitle">Position Details</h3>
+        <button type="button" class="apply-modal-close" onclick="closeDetailsModal()">&times;</button>
+      </div>
+      <div class="apply-modal-body">
+        <div class="details-badges" id="detailsModalBadges"></div>
+
+        <span class="details-section-label">Available Locations</span>
+        <div class="details-location-list" id="detailsModalLocations"></div>
+
+        <span class="details-section-label">Requirements &amp; Responsibilities</span>
+        <div class="details-req-box" id="detailsModalReq"></div>
+      </div>
+      <div class="apply-modal-footer">
+        <button type="button" class="btn-modal-cancel" onclick="closeDetailsModal()">Close</button>
+        <button type="button" id="detailsApplyBtn" class="btn-modal-submit">
+          Apply Now <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Apply Modal Overlay -->
   <div id="applyModal" class="apply-modal">
@@ -1215,13 +1378,85 @@
             <p class="job-card-req">${job.requirements || ''}</p>
           </div>
           <div class="job-card-actions">
-            <button class="btn-apply-now" onclick="openApplyModal('${job.id}', '${encodedPos}', '${encodedType}', '${encodedLocations}')">
+            <button type="button" class="btn-details" onclick="openDetailsModal('${job.id}')">
+              <i class="bi bi-info-circle"></i> Details
+            </button>
+            <button type="button" class="btn-apply-now" onclick="openApplyModal('${job.id}', '${encodedPos}', '${encodedType}', '${encodedLocations}')">
               Apply Now <i class="bi bi-arrow-right"></i>
             </button>
           </div>
         `;
         jobsList.appendChild(card);
       });
+    }
+
+    // Details Modal triggers
+    function openDetailsModal(jobId) {
+      const job = allJobs.find(j => j.id === jobId);
+      if (!job) return;
+
+      const rawType = (job.jobType || '').trim();
+      const typeVal = rawType.toLowerCase();
+      const isBoth = typeVal === 'both' || (typeVal.includes('full') && typeVal.includes('part'));
+
+      let badgeClass = 'default';
+      let displayType = rawType || 'Full-Time';
+      if (isBoth) {
+        badgeClass = 'both';
+        displayType = 'Full-Time & Part-Time';
+      } else if (typeVal.includes('full')) {
+        badgeClass = 'full-time';
+        displayType = 'Full-Time';
+      } else if (typeVal.includes('part')) {
+        badgeClass = 'part-time';
+        displayType = 'Part-Time';
+      } else if (typeVal.includes('contract')) {
+        badgeClass = 'contract';
+        displayType = 'Contract';
+      }
+
+      document.getElementById('detailsModalTitle').textContent = job.position || 'Position Details';
+
+      const badgesEl = document.getElementById('detailsModalBadges');
+      const locs = job.locations && job.locations.length ? job.locations : ['Bangalore'];
+      badgesEl.innerHTML = `
+        <span class="job-badge ${badgeClass} mb-0">${displayType}</span>
+        ${locs.length > 1 ? `<span class="job-badge location-count-badge mb-0"><i class="bi bi-geo-alt-fill me-1"></i>${locs.length} Locations</span>` : ''}
+      `;
+
+      const locsEl = document.getElementById('detailsModalLocations');
+      locsEl.innerHTML = '';
+      locs.forEach(loc => {
+        const pill = document.createElement('span');
+        pill.className = 'details-location-pill';
+        pill.innerHTML = '<i class="bi bi-geo-alt-fill"></i> ';
+        pill.appendChild(document.createTextNode(loc));
+        locsEl.appendChild(pill);
+      });
+
+      const reqEl = document.getElementById('detailsModalReq');
+      reqEl.textContent = (job.requirements && job.requirements.trim())
+        ? job.requirements.trim()
+        : 'No additional requirements specified. Click Apply Now to submit your details.';
+
+      const applyBtn = document.getElementById('detailsApplyBtn');
+      applyBtn.onclick = function () {
+        const encodedPos = encodeURIComponent(job.position || '');
+        const encodedType = encodeURIComponent(rawType || '');
+        const encodedLocations = encodeURIComponent(JSON.stringify(locs));
+        closeDetailsModal();
+        openApplyModal(job.id, encodedPos, encodedType, encodedLocations);
+      };
+
+      const modal = document.getElementById('detailsModal');
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailsModal() {
+      const modal = document.getElementById('detailsModal');
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
     }
 
     // Modal triggers with multiple preferred locations support

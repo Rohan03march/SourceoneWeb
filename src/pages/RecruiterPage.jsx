@@ -261,9 +261,8 @@ export default function RecruiterPage() {
                         return (
                           <div
                             key={s.num}
-                            className={`step-node ${isActive ? 'active' : ''} ${
-                              isCompleted ? 'completed' : ''
-                            }`}
+                            className={`step-node ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''
+                              }`}
                           >
                             <div className="step-circle">
                               {isCompleted ? <i className="bi bi-check-lg"></i> : s.num}

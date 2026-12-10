@@ -14,6 +14,7 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 // App styles
 import '../assets/css/main.css';
 import './styles/pages.css';
+import './styles/corporate-theme.css';
 
 import App from './App';
 import { IMAGES } from './assetsMap';

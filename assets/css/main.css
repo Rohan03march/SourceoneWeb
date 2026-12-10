@@ -60,7 +60,8 @@
 }
 
 
-/* Smooth Scroll Base */
+/* Smooth Scroll Base (override Bootstrap :root scroll-behavior) */
+:root,
 html,
 body {
   scroll-behavior: auto !important;
@@ -1062,14 +1063,9 @@ body.scrolled .header .logo h1 {
   animation: animate-preloader 1.2s linear infinite;
 }
 
-/* Center Logo */
+/* Center Logo handled by React Preloader component */
 #preloader::after {
-  content: "";
-  position: absolute;
-  width: 87px;
-  height: 87px;
-  background: url("/assets/img/SourceOnebg.png") no-repeat center center;
-  background-size: contain;
+  display: none;
 }
 
 /* Spinner Animation */

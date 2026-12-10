@@ -4,6 +4,7 @@ import { useSiteEffects } from './hooks/useSiteEffects';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ScrollTop from './components/ScrollTop';
+import Preloader from './components/Preloader';
 import HomePage from './pages/HomePage';
 import CareersPage from './pages/CareersPage';
 import RecruiterPage from './pages/RecruiterPage';
@@ -38,6 +39,7 @@ function AppLayout() {
 
   return (
     <>
+      <Preloader />
       <Header />
       <main className="main">
         <Routes>

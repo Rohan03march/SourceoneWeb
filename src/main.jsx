@@ -16,6 +16,13 @@ import '../assets/css/main.css';
 import './styles/pages.css';
 
 import App from './App';
+import { IMAGES } from './assetsMap';
+
+// Ensure bundled favicon works in production builds
+const faviconLink = document.querySelector("link[rel='icon']");
+if (faviconLink) {
+  faviconLink.href = IMAGES.logo;
+}
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

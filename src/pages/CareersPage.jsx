@@ -62,6 +62,12 @@ export default function CareersPage() {
   }, []);
 
   useEffect(() => {
+    if (!db) {
+      setLoadError('Job listings service is not configured. Please set environment variables.');
+      setLoading(false);
+      return undefined;
+    }
+
     const jobsRef = db.ref('jobs');
     const onValue = jobsRef.on(
       'value',
@@ -273,6 +279,11 @@ export default function CareersPage() {
     const phoneKey = rawPhone.replace(/\D/g, '').slice(-10);
     if (phoneKey.length !== 10) {
       alert('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
+    if (!db) {
+      alert('Application service is not configured. Please contact info@sourceone.in.');
       return;
     }
 

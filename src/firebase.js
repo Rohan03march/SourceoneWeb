@@ -2,21 +2,22 @@ import firebase from 'firebase/compat/app';
 import 'firebase/compat/database';
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyAENr32Pk-Sq44tuBPj8c_xXk4qzEa3GJw',
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'login-9338e.firebaseapp.com',
-  databaseURL:
-    import.meta.env.VITE_FIREBASE_DATABASE_URL || 'https://login-9338e-default-rtdb.firebaseio.com',
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'login-9338e',
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || 'login-9338e.appspot.com',
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '649880075591',
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || '1:649880075591:web:a5cd336a03d80e9b656062',
-  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || 'G-GT8TRDM62Y',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
-if (!firebase.apps.length) {
+const isFirebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.databaseURL);
+
+if (isFirebaseConfigured && !firebase.apps.length) {
   firebase.initializeApp(firebaseConfig);
 }
 
-export const db = firebase.database();
+export const db = isFirebaseConfigured ? firebase.database() : null;
 export { firebase };
 export default firebase;

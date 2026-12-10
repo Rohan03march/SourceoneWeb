@@ -201,6 +201,11 @@ export default function RecruiterPage() {
       timestamp: firebase.database.ServerValue.TIMESTAMP,
     };
 
+    if (!db) {
+      alert('Submission service is not configured. Please contact us directly at info@sourceone.in.');
+      return;
+    }
+
     setSubmitting(true);
     try {
       const leadRef = db.ref('recruiter_leads').push();

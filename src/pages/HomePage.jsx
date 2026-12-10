@@ -132,7 +132,10 @@ export default function HomePage() {
   });
 
   useEffect(() => {
-    emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'bQeh4P_XaN0fbDxXr');
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    if (publicKey) {
+      emailjs.init(publicKey);
+    }
 
     let clientsSwiper = null;
     if (clientsSwiperRef.current) {
@@ -236,13 +239,20 @@ export default function HomePage() {
     e.preventDefault();
     if (!formRef.current) return;
 
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    if (!serviceId || !templateId) {
+      setFormState({
+        loading: false,
+        sent: false,
+        error: 'Contact service is not configured. Please email info@sourceone.in directly.',
+      });
+      return;
+    }
+
     setFormState({ loading: true, sent: false, error: '' });
     try {
-      await emailjs.sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_cb23ur9',
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_yf4se73',
-        formRef.current
-      );
+      await emailjs.sendForm(serviceId, templateId, formRef.current);
       setFormState({ loading: false, sent: true, error: '' });
       formRef.current.reset();
     } catch (err) {
